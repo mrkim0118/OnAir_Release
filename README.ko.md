@@ -61,32 +61,6 @@
 | 녹화 파일 | `동영상\OnAir` (기본값) |
 | 설정 | `%LOCALAPPDATA%\OnAir\settings.ini` |
 
-## 소스에서 빌드
-
-Visual Studio 2022 (C++ 데스크톱 개발 워크로드)와 Windows 10/11 SDK가 필요합니다.
-
-### 빌드
-
-Visual Studio에서 OnAir.sln을 열고 `Release|x64`로 빌드하거나, 다음 명령을 실행합니다.
-
-```powershell
-msbuild OnAir.sln /p:Configuration=Release /p:Platform=x64
-```
-
-결과물은 `OnAir\build\Release\OnAir.exe`에 생성됩니다.
-
-### 배포
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\Build-Installer.ps1
-```
-
-이 스크립트는 `Release|x64`로 다시 빌드하고 `OnAir.exe`를 `CN=Manggdy` 인증서로 서명한 뒤, [Inno Setup 6](https://jrsoftware.org/isinfo.php)로 `artifacts\installer\OnAir-Setup-<버전>.exe`를 만듭니다. 인증서 없이 빌드하려면 `-NoSign`을 붙입니다.
-
-### 버전 관리
-
-버전 번호는 `OnAir/latest-version.txt` 한 곳에서만 관리합니다. 빌드할 때 이 값이 앱에 들어가고, 배포 스크립트도 같은 값을 릴리스 버전으로 사용합니다.
-
 ## 프로젝트 구조
 
 | 경로 | 내용 |

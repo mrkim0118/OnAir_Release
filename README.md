@@ -61,32 +61,6 @@ Open the settings window with the gear button. Changes are saved automatically.
 | Recordings | `Videos\OnAir` (default) |
 | Settings | `%LOCALAPPDATA%\OnAir\settings.ini` |
 
-## Build from Source
-
-Requires Visual Studio 2022 with the C++ desktop workload and a Windows 10/11 SDK.
-
-### Build
-
-Open OnAir.sln in Visual Studio and build `Release|x64`, or run:
-
-```powershell
-msbuild OnAir.sln /p:Configuration=Release /p:Platform=x64
-```
-
-The output is `OnAir\build\Release\OnAir.exe`.
-
-### Release
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\Build-Installer.ps1
-```
-
-The script rebuilds `Release|x64`, signs `OnAir.exe` with the `CN=Manggdy` certificate, and builds `artifacts\installer\OnAir-Setup-<version>.exe` with [Inno Setup 6](https://jrsoftware.org/isinfo.php). Pass `-NoSign` to build without a certificate.
-
-### Versioning
-
-`OnAir/latest-version.txt` is the single source of the version number. The build compiles it into the app, and the publish script uses it for the release.
-
 ## Project Layout
 
 | Path | Contents |
